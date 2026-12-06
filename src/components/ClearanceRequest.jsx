@@ -368,42 +368,35 @@ function ClearanceRequest({
             )}
 
             <div
-              className={`file-upload-drag-area-aligned${isDragOver ? " is-drag-over" : ""}`}
-              onDragEnter={handleDragOver}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              onDrop={handleDrop}
+              style={{
+                backgroundColor: "#FEF3C7",
+                border: "1px solid #F59E0B",
+                borderRadius: "12px",
+                padding: "14px 16px",
+                marginBottom: "14px",
+                color: "#78350F",
+                fontSize: "0.9rem",
+                lineHeight: "1.45",
+              }}
             >
-              <input
-                type="file"
-                id="clearance-file-input"
-                className="hidden-file-input-completely"
-                onChange={handleFileChange}
-                accept="image/*"
-              />
-              <label htmlFor="clearance-file-input" className="file-upload-label-wrapper-aligned">
-                <span className="upload-cloud-icon-aligned">📤</span>
-                <span className="upload-main-text-aligned">
-                  {fileAttachment ? fileAttachment.name : isDragOver ? "Release to attach this image" : "Drag and drop your image here"}
-                </span>
-                <span className="upload-sub-text-aligned">
-                  {replyingToIssue
-                    ? "Optional. Add a receipt image, or send the reply on its own."
-                    : "or click to browse · image files up to 5MB"}
-                </span>
-              </label>
+              <strong>[!] Caution: Direct Image Upload Under Maintenance</strong>
+              <p style={{ margin: "6px 0 0 0", fontSize: "0.84rem" }}>
+                Local photo attachment is temporarily disabled while cloud storage is under maintenance.
+                Please upload your receipt or proof photo to <strong>Google Drive</strong> (set access to{" "}
+                <em>&ldquo;Anyone with the link&rdquo;</em>) and paste the Google Drive link in the field below.
+              </p>
             </div>
 
             <div className="info-item-block-aligned">
               <label className="info-label-aligned">
-                {replyingToIssue ? "Reply or payment reference" : "Reference Number or Transaction Notes (Optional)"}
+                {replyingToIssue ? "Google Drive Proof Link / Reply Notes" : "Google Drive Proof Link / Transaction Notes"}
               </label>
               <textarea
                 value={notesText}
                 onChange={(e) => setNotesText(e.target.value)}
                 placeholder={replyingToIssue
-                  ? "e.g., Paid 150 PHP via GCash Ref #1029384756"
-                  : "e.g., GCash Reference Number or transaction window identifier logs"}
+                  ? "e.g., https://drive.google.com/file/d/... (Paid 150 PHP via GCash)"
+                  : "e.g., https://drive.google.com/file/d/... or transaction reference"}
                 className="request-textarea-input-aligned"
               />
             </div>
